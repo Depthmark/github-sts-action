@@ -29,6 +29,9 @@ jobs:
           node --check index.js
           node --check post.js
 
+      - name: Run tests
+        run: node --test
+
       - name: Validate action.yml
         run: |
           node -e "

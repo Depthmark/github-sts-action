@@ -161,7 +161,7 @@ The action owns these codes, for failures that never reach the server.
 | `action_missing_oidc_env` | `id-token: write` is not set on the job. |
 | `action_oidc_fetch_failed` | GitHub Actions did not return an OIDC token. Usually transient. |
 | `action_connection_failed` | The server was unreachable after four attempts. |
-| `action_invalid_response` | The server returned `200` with no token. |
+| `action_invalid_response` | The server returned `200` with no token, or a malformed one. |
 | `action_malformed_error_response` | The server's error body had no `code` field. |
 | `action_internal_error` | An unexpected exception inside the action. |
 
