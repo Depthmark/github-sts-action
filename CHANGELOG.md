@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/Depthmark/github-sts-action/compare/v0.4.0...v0.4.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* reject malformed tokens and keep summary values on one line ([#22](https://github.com/Depthmark/github-sts-action/issues/22)) ([22825c9](https://github.com/Depthmark/github-sts-action/commit/22825c9b7bc4893ce76404d8f5e7cdea8e792b62))
+
 ## [0.4.0](https://github.com/Depthmark/github-sts-action/compare/v0.3.0...v0.4.0) (2026-12-27)
 
 
