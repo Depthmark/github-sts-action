@@ -217,10 +217,13 @@ function writeSummary(markdown) {
 }
 
 /**
- * Escape a string for safe use inside a markdown table cell.
+ * Escape a string for safe use inside a markdown table cell. Line breaks become
+ * spaces, so a value cannot end its row and start new markdown.
  */
 function escapeMarkdown(str) {
-  return String(str).replace(/[|`\\\[\]<>&]/g, (ch) => `&#${ch.charCodeAt(0)};`);
+  return String(str)
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/[|`\\\[\]<>&]/g, (ch) => `&#${ch.charCodeAt(0)};`);
 }
 
 /**
@@ -448,18 +451,20 @@ if (require.main === module) {
 
       const result = await exchangeRes.json();
 
-      if (!result.token) {
+      // RFC 6750 bearer characters only: a line break would leave part of the token
+      // unmasked and let the response inject workflow commands into the log.
+      if (typeof result.token !== 'string' || !/^[\w.~+/-]+=*$/.test(result.token)) {
         const summary = failureSummary({
           scope,
           identity,
           error: 'Invalid response',
-          detail: 'STS response did not contain a token.',
+          detail: 'STS response did not contain a valid token.',
         });
         writeSummary(summary);
-        console.log('::error::STS response did not contain a token.');
+        console.log('::error::STS response did not contain a valid token.');
         writeErrorOutputs({
           code: 'action_invalid_response',
-          message: 'STS response did not contain a token.',
+          message: 'STS response did not contain a valid token.',
           httpStatus: exchangeRes.status,
         });
         process.exit(1);

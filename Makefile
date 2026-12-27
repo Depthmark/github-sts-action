@@ -6,9 +6,10 @@ help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
 
-check: ## Check JavaScript syntax
+check: ## Check JavaScript syntax and run the tests
 	node --check index.js
 	node --check post.js
+	node --test
 
 validate: check ## Validate action.yml structure
 	@node -e " \
