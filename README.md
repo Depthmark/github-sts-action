@@ -82,7 +82,7 @@ jobs:
 The step logs the token's SHA-256 digest, never the token itself.
 
 ```text
-Token SHA-256: 9f2c...
+Fingerprint (SHA-256): 9f2c...
 Token issued for scope=my-org/my-target-repo identity=ci app=default
 ```
 
