@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/Depthmark/github-sts-action/compare/v0.3.0...v0.4.0) (2026-12-27)
+
+
+### Bug Fixes
+
+* reject malformed tokens and keep summary values on one line ([#22](https://github.com/Depthmark/github-sts-action/issues/22)) ([22825c9](https://github.com/Depthmark/github-sts-action/commit/22825c9b7bc4893ce76404d8f5e7cdea8e792b62))
+* reword the token fingerprint so secret scanners ignore it ([#18](https://github.com/Depthmark/github-sts-action/issues/18)) ([f4784c2](https://github.com/Depthmark/github-sts-action/commit/f4784c2b3e9a2b509ff476fbf00336e1531df5e5))
+
 ## [0.3.0](https://github.com/Depthmark/github-sts-action/compare/v0.2.0...v0.3.0) (2026-08-20)
 
 
