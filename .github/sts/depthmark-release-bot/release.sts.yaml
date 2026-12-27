@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://depthmark.github.io/github-sts/schemas/sts/v1/trust-policy.json
+issuer: https://token.actions.githubusercontent.com
+audience: github-sts
+claim_pattern:
+  job_workflow_ref: 'Depthmark/github-sts-action/\.github/workflows/release-please\.yml@refs/heads/main'
+github:
+  sources:
+    - owner_id: "268749784"
+      repository_id: "1183735921"
+  target:
+    owner_id: "268749784"
+    repository_id: "1183735921"
+permissions:
+  contents: write
+  pull_requests: write

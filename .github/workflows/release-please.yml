@@ -16,17 +16,30 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
+      id-token: write
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
       major: ${{ steps.release.outputs.major }}
     steps:
+      # The tag ruleset only lets this App create or move tags. GITHUB_TOKEN cannot.
+      - name: Get the release bot token
+        id: sts
+        uses: Depthmark/github-sts-action@9014c80f47cad81e0a1295b112714d5c1b219d54 # v0.3.0
+        with:
+          sts-url: https://github-sts.adelisle.com
+          audience: github-sts
+          scope: Depthmark/github-sts-action
+          identity: release
+          app: depthmark-release-bot
+
       - name: Run Release Please
         id: release
         uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+          token: ${{ steps.sts.outputs.token }}
 
   update-major-tag:
     name: Update major version tag
@@ -35,11 +48,24 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
     steps:
+      # A separate token: the first job revokes its own when it ends.
+      - name: Get the release bot token
+        id: sts
+        uses: Depthmark/github-sts-action@9014c80f47cad81e0a1295b112714d5c1b219d54 # v0.3.0
+        with:
+          sts-url: https://github-sts.adelisle.com
+          audience: github-sts
+          scope: Depthmark/github-sts-action
+          identity: release
+          app: depthmark-release-bot
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          token: ${{ steps.sts.outputs.token }}
 
       - name: Update major version tag
         env:
