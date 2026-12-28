@@ -58,7 +58,7 @@ jobs:
       id-token: write   # required, or there is no OIDC token to exchange
       contents: read
     steps:
-      - uses: Depthmark/github-sts-action@v0.3.0
+      - uses: Depthmark/github-sts-action@v0.4.1
         id: sts
         with:
           sts-url: https://sts.example.com
@@ -135,7 +135,7 @@ A bare `org` passes the action's own validation and is then rejected by the serv
 A failed exchange fails the step. To react to the reason instead, set `continue-on-error: true` and branch on `error-code`. Never branch on log text.
 
 ```yaml
-      - uses: Depthmark/github-sts-action@v0.3.0
+      - uses: Depthmark/github-sts-action@v0.4.1
         id: sts
         continue-on-error: true
         with:
@@ -184,9 +184,9 @@ The trust boundaries and identity flow behind these are described in the [Securi
 
 | Reference | Example | Use when |
 |---|---|---|
-| Full version tag | `@v0.3.0` | Default. You review upgrades explicitly. |
+| Full version tag | `@v0.4.1` | Default. You review upgrades explicitly. |
 | Major version tag | `@v0` | You want patch and minor updates without a pull request per release. |
-| Commit SHA | `@<full-sha> # v0.3.0` | You require a reference that cannot be moved. |
+| Commit SHA | `@<full-sha> # v0.4.1` | You require a reference that cannot be moved. |
 | Branch | `@main` | Never. This action mints credentials, so pin it. |
 
 While the major version is `0`, a breaking change increments the minor version, so `@v0` can move across one. Verified server, chart, and action combinations are published in [Compatibility](https://depthmark.github.io/github-sts/integrations/compatibility/).
