@@ -25,7 +25,7 @@ jobs:
       # The tag ruleset only lets this App create or move tags. GITHUB_TOKEN cannot.
       - name: Get the release bot token
         id: sts
-        uses: Depthmark/github-sts-action@9014c80f47cad81e0a1295b112714d5c1b219d54 # v0.3.0
+        uses: Depthmark/github-sts-action@8a97d6b3deafd4599c79b84f339dcd874e0c0548 # v0.4.1
         with:
           sts-url: https://github-sts.adelisle.com
           audience: github-sts
@@ -53,7 +53,7 @@ jobs:
       # A separate token: the first job revokes its own when it ends.
       - name: Get the release bot token
         id: sts
-        uses: Depthmark/github-sts-action@9014c80f47cad81e0a1295b112714d5c1b219d54 # v0.3.0
+        uses: Depthmark/github-sts-action@8a97d6b3deafd4599c79b84f339dcd874e0c0548 # v0.4.1
         with:
           sts-url: https://github-sts.adelisle.com
           audience: github-sts
